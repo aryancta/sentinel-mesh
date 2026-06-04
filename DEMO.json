@@ -1,0 +1,45 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "Sentinel Mesh - watch attacks on the AI agents wired into Splunk"},
+    {"scroll": 700, "wait_ms": 1500, "caption": "Detection, triage, and a live simulator in one app"},
+    {"click": "a:has-text('Open the live console')", "wait_ms": 2500, "caption": "Live MCP activity feed with risk scoring"},
+    {"fill": "input[placeholder*='Search']", "value": "unverified", "wait_ms": 1400, "caption": "Filter to a suspicious agent"},
+    {"hover": ".feed-row", "wait_ms": 1500, "caption": "Each row is scored as it arrives"},
+    {"goto": "/simulator", "wait_ms": 2000, "caption": "Fire a realistic MCP attack"},
+    {"click": "button:has-text('Fire')", "wait_ms": 3200, "caption": "Poisoned tool description caught instantly"},
+    {"scroll": 400, "wait_ms": 1500, "caption": "Plain-English verdict with MITRE mapping"},
+    {"click": "button:has-text('Approve')", "wait_ms": 2200, "caption": "One-click containment"},
+    {"goto": "/detections", "wait_ms": 2500, "caption": "Ready-to-run MCP detection rule pack"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hero landing with value prop and architecture diagram", "wait_ms": 2500},
+    {"path": "/dashboard", "description": "Live agent activity feed populated with seeded MCP interactions and risk scores", "wait_ms": 2200},
+    {"path": "/settings", "description": "Bring-your-own Foundation-Sec model panel with demo-mode fallback", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We kept seeing teams race to plug AI agents into Splunk the moment the MCP Server hit GA in February 2026, and nobody was watching what those agents actually did. The MCP layer is a semantic attack surface that network monitoring and WAFs simply do not see, and Splunk's own Threat Research Team said securing it is still wide open. That gap was too good to ignore, so we built the detection and triage app we wished existed.",
+    "what_it_does": "Sentinel Mesh ingests the MCP JSON-RPC interaction stream, scores every agent action in real time, and flags prompt injection, tool poisoning, anomalous tool sequences, and data exfiltration. Analysts get a live feed with a risk score on each event, and clicking a flagged interaction returns an explainable verdict: what happened, why it is risky, the MITRE ATT&CK mapping, grounding evidence, and a one-click containment action. SOC analysts and the platform teams governing agent access get coverage for a surface they currently cannot see.",
+    "how_we_built_it": "We built it as a Next.js 14 app with TypeScript and Tailwind plus a shadcn-style component layer. The detection engine is a readable signature library that sums weighted hits into a 0-100 risk score and tags a primary category, so every verdict cites the exact substring that fired. Triage runs through a Node route handler that calls the Splunk hosted Foundation-Sec model when a key is set and falls back to a deterministic, fully grounded local verdict otherwise, which keeps the whole app working with zero configuration.",
+    "challenges": "The hardest part was making verdicts trustworthy rather than free-form LLM text. We grounded every statement in the actual event and forced a strict JSON schema so the hosted model fills fields instead of narrating. The second challenge was making the demo bulletproof: hosted models can be slow or gated, so we built the simulator and a grounded local engine first and treated the hosted model as an enhancement, not a dependency.",
+    "accomplishments": "We are proud that an attack goes from fired to fully explained in under ten seconds, that the app is useful with no API key at all, and that the detection pack ships real SPL mapped to MITRE that a team could paste into Splunk today.",
+    "what_we_learned": "We learned how much signal lives in MCP tool descriptions and arguments, and that the tool-poisoning and prompt-injection patterns are detectable with disciplined, explainable rules. We also reaffirmed that grounding plus citations beats clever prompting when analysts need to trust a verdict.",
+    "whats_next": [
+      "Wire the ingestion directly to the Splunk STRT MCP Technology Add-on so the feed reads real index=mcp events",
+      "Ship behavioral baselines and drift alerts using the Cisco Deep Time Series model for interaction-volume forecasting",
+      "Add RBAC-governed detection agents through the Splunk AI Toolkit Agent Builder",
+      "Expand the rule pack with confidence-weighted ensembles and analyst feedback loops",
+      "Turn approved containment into real actions via SOAR playbooks"
+    ],
+    "built_with": [
+      "next.js-14",
+      "typescript",
+      "react-18",
+      "tailwindcss",
+      "lucide-react",
+      "splunk-mcp-server",
+      "foundation-sec-1.1-8b-instruct",
+      "splunk-ai-toolkit"
+    ],
+    "category_hint": "Security - MCP agent threat detection on Splunk"
+  }
+}

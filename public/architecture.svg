@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="900" height="380" rx="16" fill="#0a1020"/>
+  <text x="32" y="40" fill="#e2eaf2" font-size="18" font-weight="700">Sentinel Mesh - data flow</text>
+  <text x="32" y="62" fill="#8aa0b6" font-size="12">Agents call tools through the Splunk MCP Server. Telemetry lands in Splunk, the engine scores it, only flagged events reach the model.</text>
+
+  <!-- nodes -->
+  <g>
+    <rect x="30" y="160" width="150" height="64" rx="12" fill="#11192b" stroke="#2b3a52"/>
+    <text x="105" y="188" text-anchor="middle" fill="#e2eaf2" font-size="15" font-weight="600">AI Agents</text>
+    <text x="105" y="208" text-anchor="middle" fill="#8aa0b6" font-size="11">Copilots &amp; assistants</text>
+
+    <rect x="220" y="160" width="150" height="64" rx="12" fill="#11192b" stroke="#2b3a52"/>
+    <text x="295" y="188" text-anchor="middle" fill="#e2eaf2" font-size="15" font-weight="600">Splunk MCP Server</text>
+    <text x="295" y="208" text-anchor="middle" fill="#8aa0b6" font-size="11">JSON-RPC (GA Feb 2026)</text>
+
+    <rect x="410" y="160" width="150" height="64" rx="12" fill="#11192b" stroke="#2b3a52"/>
+    <text x="485" y="188" text-anchor="middle" fill="#e2eaf2" font-size="15" font-weight="600">Splunk Index</text>
+    <text x="485" y="208" text-anchor="middle" fill="#8aa0b6" font-size="11">index=mcp via STRT TA</text>
+
+    <rect x="600" y="80" width="270" height="64" rx="12" fill="#11192b" stroke="#2b3a52"/>
+    <text x="735" y="108" text-anchor="middle" fill="#e2eaf2" font-size="15" font-weight="600">Sentinel Mesh Engine</text>
+    <text x="735" y="128" text-anchor="middle" fill="#8aa0b6" font-size="11">Risk scoring + detection rules</text>
+
+    <rect x="600" y="240" width="270" height="64" rx="12" fill="#11192b" stroke="#2b3a52"/>
+    <text x="735" y="268" text-anchor="middle" fill="#e2eaf2" font-size="15" font-weight="600">Foundation-Sec Model</text>
+    <text x="735" y="288" text-anchor="middle" fill="#8aa0b6" font-size="11">Explainable triage verdict</text>
+  </g>
+
+  <!-- edges -->
+  <g stroke="url(#edge)" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M180 192 H214"/>
+    <path d="M370 192 H404"/>
+    <path d="M560 188 C 580 170, 580 130, 596 116"/>
+    <path d="M560 196 C 580 220, 580 260, 596 272"/>
+  </g>
+  <path d="M735 144 V 236" stroke="#2b3a52" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+
+  <!-- console -->
+  <rect x="330" y="320" width="240" height="44" rx="10" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.4)"/>
+  <text x="450" y="347" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="600">Analyst Console - live verdicts</text>
+  <path d="M735 304 C 735 320, 600 340, 572 342" stroke="url(#edge)" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>
